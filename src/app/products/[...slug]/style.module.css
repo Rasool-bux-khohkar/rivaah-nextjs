@@ -1,0 +1,226 @@
+.container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.breadcrumbs {
+    background: #f8f8f8;
+    padding: 15px 0;
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: #666;
+}
+
+.breadcrumbs a {
+    color: #333;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.breadcrumbs .active {
+    color: var(--color-primary, #D4AF37);
+}
+
+.productWrapper {
+    background: #fff;
+    border-radius: var(--radius, 8px);
+    overflow: hidden;
+}
+
+
+.galleryArea {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mainImageWrapper {
+    position: relative;
+    width: 70%;
+    padding-bottom: 90%;
+    /* 3:4 Aspect Ratio */
+    border-radius: var(--radius, 8px);
+    overflow: hidden;
+    background: #f9f9f9;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* cursor: zoom-in; */
+    /* Hint at zoom capability if added later */
+}
+
+.mainImageWrapper img {
+    transition: transform 0.5s ease;
+}
+
+.mainImageWrapper:hover img {
+    transform: scale(1.05);
+    /* Subtle zoom on hover */
+}
+
+.thumbnailsContainer {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    /* Space for scrollbar if needed */
+}
+
+.thumbItem {
+    flex: 0 0 80px;
+    height: 106px;
+    /* 3:4 ratio roughly */
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.7;
+    transition: all 0.2s;
+}
+
+.thumbItem:hover {
+    opacity: 1;
+}
+
+.thumbItem.active {
+    border-color: var(--color-primary, #D4AF37);
+    opacity: 1;
+}
+
+.detailsArea {
+    padding: 20px;
+}
+
+.title {
+    font-family: var(--font-heading, serif);
+    font-size: 28px;
+    color: var(--color-text, #333);
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 24px;
+    color: var(--color-primary, #D4AF37);
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-family: var(--font-body, sans-serif);
+}
+
+.oldPrice {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 16px;
+    margin-right: 10px;
+    font-weight: 400;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quantityControl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.qtyBtn {
+    background: #fff;
+    border: 1px solid #eee;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.qtyBtn:hover {
+    background: var(--color-primary, #D4AF37);
+    color: #fff;
+    border-color: var(--color-primary, #D4AF37);
+    transform: translateY(-1px);
+}
+
+.qtyInput {
+    width: 40px;
+    height: 32px;
+    text-align: center;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    outline: none;
+    background: transparent;
+}
+
+.addToCartBtn {
+    background: #128C7E;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(18, 140, 126, 0.2);
+}
+
+.addToCartBtn:hover {
+    background: #075E54;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(18, 140, 126, 0.3);
+}
+
+.addToCartBtn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.whatsappBtn {
+    background: #25D366;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+}
+
+.whatsappBtn:hover {
+    background: #128C7E;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}

@@ -1,0 +1,149 @@
+.container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.breadcrumbs {
+    background: #f8f8f8;
+    padding: 15px 0;
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: #666;
+}
+
+.breadcrumbs a {
+    color: #333;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.breadcrumbs .active {
+    color: var(--color-primary, #D4AF37);
+}
+
+/* Sidebar Styles */
+.sidebarWrapper {
+    background: #fff;
+    border-radius: var(--radius, 8px);
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f0f0f0;
+    height: 100%;
+}
+
+.widget {
+    margin-bottom: 35px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 25px;
+}
+
+.widget:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.widgetTitle {
+    font-family: var(--font-heading, serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text, #333);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.widgetTitle::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--color-primary, #D4AF37);
+    margin-top: 5px;
+}
+
+.filterList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.filterItem {
+    margin-bottom: 12px;
+}
+
+.filterLabel {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 15px;
+    color: #555;
+    transition: all 0.2s;
+    font-family: var(--font-body, sans-serif);
+    text-transform: capitalize;
+}
+
+.filterLabel:hover {
+    color: var(--color-primary, #D4AF37);
+}
+
+/* Custom Radio/Checkbox */
+.filterLabel input {
+    display: none;
+    /* Hide native input */
+}
+
+.customRadio {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    margin-right: 12px;
+    position: relative;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filterLabel input:checked+.customRadio {
+    border-color: var(--color-primary, #D4AF37);
+}
+
+.customRadio::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--color-primary, #D4AF37);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s;
+}
+
+.filterLabel input:checked+.customRadio::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Selected Text Style */
+.filterLabel input:checked~.labelText {
+    color: var(--color-text, #333);
+    font-weight: 500;
+}
+
+.productGrid {
+    padding-left: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .productGrid {
+        padding-left: 0;
+        margin-top: 30px;
+    }
+
+    .sidebarWrapper {
+        margin-bottom: 30px;
+    }
+}

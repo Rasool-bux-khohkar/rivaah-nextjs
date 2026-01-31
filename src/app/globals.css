@@ -1,0 +1,272 @@
+:root {
+    /* --color-primary: #128C7E;
+    --color-primary-light: #E0F2F1; */
+    --color-primary: #D4AF37;
+    --color-primary-light: #f3e5ab;
+    --color-secondary: #f8f5f2;
+    --color-text: #2c2c2c;
+    --color-text-light: #666666;
+    --color-bg-dark: #1a1a1a;
+    --color-bg-light: #ffffff;
+    --font-heading: 'Alata', sans-serif;
+    --font-body: 'Alata', sans-serif;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --radius: 8px;
+}
+
+/* Override strictly to match style.css specificity and ensure Alata is used everywhere */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+input,
+select,
+optgroup,
+textarea,
+.navbar,
+.dropdown,
+.carousel,
+.modal {
+    font-family: 'Alata', sans-serif !important;
+    color: var(--color-text);
+}
+
+body {
+    background-color: var(--color-bg-light);
+    margin: 0;
+    padding: 0;
+}
+
+.btn-primary {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover {
+    background-color: #b89628 !important;
+    border-color: #b89628 !important;
+}
+
+.section-title h2 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    /* Gold Heading */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+.textLoginColor {
+    color: #393f81
+}
+
+.signInText {
+    letter-spacing: 1px;
+}
+
+.FormCard {
+    border-radius: 1rem;
+}
+
+.loginFormImage {
+    border-radius: 1rem 0 0 1rem;
+}
+
+/* Blogs Card removed - using modern localized styles */
+/* .blogsCard {
+    width: 100%;
+} */
+
+.loaderForSections {
+    position: absolute !important;
+}
+
+/* .react-multiple-carousel__arrow {
+	min-width: 25px !important;
+	min-height: 25px !important;
+	background: transparent !important;
+}
+
+.react-multiple-carousel__arrow::before {
+	font-size: 15px !important;
+} */
+
+#state-province {
+    width: 100% !important;
+    height: 45px !important;
+    line-height: 50px !important;
+    padding: 0 20px !important;
+    border-radius: 0px !important;
+    color: #333 !important;
+    border: none !important;
+    background: #F6F7FB !important;
+}
+
+.css-hlgwow {
+    width: 100% !important;
+    height: 45px !important;
+    /* line-height: 50px !important; */
+    padding: 0 20px !important;
+    border-radius: 0px !important;
+    color: #333 !important;
+    border: none !important;
+    background: #F6F7FB !important;
+}
+
+.css-hlgwow>div {
+    color: #333 !important;
+}
+
+/* .slicknav_collapsed, .slicknav_row {
+    outline: none;
+}
+
+.slicknav_hidden{
+    display: none;
+} */
+
+/* .slicknav_nav {
+    display: block !important;
+    visibility: visible !important;
+}
+
+.slicknav_collapsed .slicknav_nav {
+    display: block !important;
+} */
+
+/* .menu .dropdown ul {
+    visibility: hidden;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.menu .dropdown.active > ul {
+    visibility: visible;
+    opacity: 1;
+    height: auto;
+    overflow: visible;
+} */
+
+
+
+/* @media only screen and (max-width: 767px) {
+    .header.shop .search-top {
+        right: revert !important;
+    }
+    .mobile-nav {
+        margin-left: revert !important;
+    }
+} */
+
+
+/* asda */
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+}
+
+.searchProduct {
+    display: none;
+}
+
+/* For mobile view */
+@media (max-width: 768px) {
+
+    .searchProduct {
+        display: block;
+    }
+
+    .menu-area {
+        display: none;
+    }
+
+    .menu-area.open {
+        display: block;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .menu-area {
+        position: absolute;
+        top: 0px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        z-index: 99;
+        padding: 10px;
+    }
+
+    .menu-area .dropdown ul.dropdown {
+        display: none;
+    }
+
+    .header.shop .nav li .searchProduct {
+        display: none;
+    }
+
+    .menu-area .dropdown.active ul.dropdown {
+        display: block;
+    }
+
+    .header .header-inner {
+        display: block;
+    }
+
+    .header.shop .search-bar {
+        width: 315px;
+        height: 50px;
+    }
+
+    .header.shop .search-bar-top {
+        display: block;
+    }
+
+    .header .navbar {
+        border-bottom: revert;
+        margin-bottom: revert;
+        padding-bottom: revert;
+    }
+
+    .header.shop .search-bar input {
+        width: 243px !important;
+    }
+
+    .header .shopping .shopping-item {
+        right: 0px !important;
+    }
+
+    .shop.checkout .form {
+        display: block !important;
+    }
+
+    .header.shop .header-inner {
+        border-top: 1px solid #f4e7e7;
+    }
+
+    .add-to-cart {
+        width: 100%;
+    }
+}
+
+.product-price span.old {
+    text-decoration: line-through;
+}

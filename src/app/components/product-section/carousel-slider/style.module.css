@@ -1,0 +1,12 @@
+/* .carousal_length{
+    height: 90vh;
+} */
+
+.carousel_indicators{
+    display: none;
+}
+
+.react_multi_carousel_list {
+    /* height: 370px; */
+    /* height: 510px; */
+}

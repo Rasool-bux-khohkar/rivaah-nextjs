@@ -1,0 +1,138 @@
+.card {
+    position: relative;
+    transition: all 0.3s ease;
+    border-radius: var(--radius, 8px);
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.imageWrapper {
+    position: relative;
+    aspect-ratio: 3/4;
+    width: 100%;
+    overflow: hidden;
+    background: #f8f8f8;
+}
+
+.defaultImg,
+.hoverImg {
+    transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.hoverImg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    z-index: 1;
+}
+
+.card:hover .hoverImg {
+    opacity: 1;
+    transform: scale(1.05);
+    /* Subtle zoom */
+}
+
+.card:hover .defaultImg {
+    opacity: 0;
+}
+
+.content {
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.title {
+    font-family: var(--font-heading, serif);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text, #333);
+    margin-bottom: 8px;
+    line-height: 1.4;
+    text-transform: capitalize;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 42px;
+    /* Fixed height for alignment */
+}
+
+.title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.title a:hover {
+    color: var(--color-primary, #D4AF37);
+}
+
+.priceArea {
+    font-family: var(--font-body, sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text, #333);
+}
+
+.oldPrice {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 8px;
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.price {
+    color: var(--color-primary, #D4AF37);
+}
+
+/* Optional: Add to cart button appearing on hover */
+.addToCartBtn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #128C7E;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 10;
+    width: 85%;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+}
+
+.addToCartBtn:hover {
+    background: #075E54;
+    transform: translateX(-50%) translateY(-2px) !important;
+    box-shadow: 0 10px 20px rgba(18, 140, 126, 0.3);
+}
+
+.card:hover .addToCartBtn {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile: Always show button or just keep it simple */
+@media (max-width: 768px) {
+    .addToCartBtn {
+        display: none;
+        /* Keep clean on mobile */
+    }
+}
