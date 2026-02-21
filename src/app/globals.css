@@ -43,6 +43,17 @@ body {
     background-color: var(--color-bg-light);
     margin: 0;
     padding: 0;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0.95;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .btn-primary {
@@ -93,16 +104,6 @@ body {
     position: absolute !important;
 }
 
-/* .react-multiple-carousel__arrow {
-	min-width: 25px !important;
-	min-height: 25px !important;
-	background: transparent !important;
-}
-
-.react-multiple-carousel__arrow::before {
-	font-size: 15px !important;
-} */
-
 #state-province {
     width: 100% !important;
     height: 45px !important;
@@ -117,7 +118,6 @@ body {
 .css-hlgwow {
     width: 100% !important;
     height: 45px !important;
-    /* line-height: 50px !important; */
     padding: 0 20px !important;
     border-radius: 0px !important;
     color: #333 !important;
@@ -128,49 +128,6 @@ body {
 .css-hlgwow>div {
     color: #333 !important;
 }
-
-/* .slicknav_collapsed, .slicknav_row {
-    outline: none;
-}
-
-.slicknav_hidden{
-    display: none;
-} */
-
-/* .slicknav_nav {
-    display: block !important;
-    visibility: visible !important;
-}
-
-.slicknav_collapsed .slicknav_nav {
-    display: block !important;
-} */
-
-/* .menu .dropdown ul {
-    visibility: hidden;
-    opacity: 0;
-    height: 0;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.menu .dropdown.active > ul {
-    visibility: visible;
-    opacity: 1;
-    height: auto;
-    overflow: visible;
-} */
-
-
-
-/* @media only screen and (max-width: 767px) {
-    .header.shop .search-top {
-        right: revert !important;
-    }
-    .mobile-nav {
-        margin-left: revert !important;
-    }
-} */
 
 
 /* asda */
@@ -269,4 +226,62 @@ body {
 
 .product-price span.old {
     text-decoration: line-through;
+}
+
+/* Global Top Progress Bar Styles */
+.loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary), 0 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 10001;
+    transition: width 0.3s ease;
+    width: 0;
+}
+
+body.is-navigating {
+    cursor: wait !important;
+}
+
+body.is-navigating a,
+body.is-navigating button {
+    cursor: wait !important;
+    pointer-events: none;
+}
+
+.loading-bar.active {
+    width: 30%;
+    animation: loading-pulse 2s infinite ease-in-out;
+}
+
+.loading-bar.finishing {
+    width: 100%;
+}
+
+@keyframes loading-pulse {
+    0% {
+        opacity: 0.6;
+        width: 30%;
+    }
+
+    50% {
+        opacity: 1;
+        width: 70%;
+    }
+
+    100% {
+        opacity: 0.6;
+        width: 85%;
+    }
+}
+
+/* Feedback on click */
+a:active {
+    opacity: 0.7;
+}
+
+button:active {
+    transform: scale(0.98);
 }

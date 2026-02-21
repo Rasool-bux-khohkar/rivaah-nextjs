@@ -167,14 +167,7 @@ const ProductSlice = createSlice({
                 state.error = null;
             })
             .addCase(subCategoryProducts.fulfilled, (state, { payload }) => {
-                // state.productDetail = payload; // This seemed wrong in original code if payload is list of products. 
-                // However, preserving behavior but just fixing error handling
-                // The component seems to use the returned promise result to set local state, 
-                // but we should probably store it here too? 
-                // Based on variable name 'subCategoryProducts', it returns a list.
-                // Original code assigned to productDetail, which might be a bug or reuse of state variable.
-                // I will keep it as is to avoid breaking something I don't fully see, but error handling is key.
-                state.productDetail = payload;
+                state.productsByCategory = payload.data?.data || [];
                 state.loading = false;
                 state.total = payload.total;
                 state.per_page = payload.per_page;

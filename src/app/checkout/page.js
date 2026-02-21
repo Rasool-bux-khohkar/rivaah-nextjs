@@ -7,7 +7,7 @@ import CheckoutForm from "../components/checkout-sections/checkout-form";
 import PaymentDetails from "../components/checkout-sections/payment-details";
 import { useSelector, useDispatch } from "react-redux";
 import { useState } from "react";
-import { checkoutSubmission } from "@/app/api/checkout";
+import axios from "@/lib/axios";
 import { toastSuccess, toastError } from "@/utils/functions";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
@@ -63,11 +63,11 @@ function Checkout() {
         setloading(true);
 
         try {
-            const response = await checkoutSubmission(checkoutData);
-            if (response?.message) {
+            const response = await axios.post('/api/checkout', checkoutData);
+            if (response.data?.message) {
                 setloading(false)
-                orderPlacedDetails(response.data)
-                toastSuccess(response?.message || "You're order has been placed!")
+                orderPlacedDetails(response.data.data)
+                toastSuccess(response.data.message || "You're order has been placed!")
                 dispatch(clearCart());
             }
         } catch (error) {

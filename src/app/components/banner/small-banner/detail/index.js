@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styles from './style.module.css';
 
-function SmallBannerDetail({ image, route, param, text, description }) {
+function SmallBannerDetail({ image, route, param, text, description, isLarge }) {
 
     const router = useRouter();
 
@@ -16,24 +16,22 @@ function SmallBannerDetail({ image, route, param, text, description }) {
     const [imgError, setImgError] = useState(false);
 
     return (
-        <div className="col-lg-4 col-md-6 col-12 mb-4">
-            <div className={styles.bannerWrapper} onClick={handleNavigation}>
-                <div className={styles.imageContainer}>
-                    <Image
-                        className={styles.bannerImage}
-                        src={!imgError && image ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/images/banners/${image}` : 'https://via.placeholder.com/600x370?text=Trending+Styles'}
-                        alt={text || 'Banner'}
-                        fill
-                        style={{ objectFit: 'cover' }}
-                        onError={() => setImgError(true)}
-                    />
-                    <div className={styles.overlay}></div>
-                </div>
-                <div className={styles.content}>
-                    {text && <span className={styles.subtitle}>{text}</span>}
-                    <h3 className={styles.title}>{description || 'New Collection'}</h3>
-                    <span className={styles.shopLink}>Shop Now</span>
-                </div>
+        <div className={`${styles.bannerWrapper} ${isLarge ? styles.large : ''}`} onClick={handleNavigation}>
+            <div className={styles.imageContainer}>
+                <Image
+                    className={styles.bannerImage}
+                    src={!imgError && image ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/images/banners/${image}` : 'https://via.placeholder.com/600x370?text=Trending+Styles'}
+                    alt={text || 'Banner'}
+                    fill
+                    style={{ objectFit: 'cover' }}
+                    onError={() => setImgError(true)}
+                />
+                <div className={styles.overlay}></div>
+            </div>
+            <div className={styles.content}>
+                {text && <span className={styles.subtitle}>{text}</span>}
+                <h3 className={styles.title}>{description || 'New Collection'}</h3>
+                <span className={styles.shopLink}>Shop Now</span>
             </div>
         </div>
     );

@@ -1,6 +1,6 @@
 'use client'
 import { useState } from "react";
-import { contactUsSubmission } from "@/app/api/contact-us";
+import axios from "@/lib/axios";
 import { toastSuccess, toastError } from "@/utils/functions";
 
 function ContactUsForm() {
@@ -16,7 +16,7 @@ function ContactUsForm() {
     const [loading, setloading] = useState(false);
 
     const handleChange = (e) => {
-        
+
         const { name, value, type, checked } = e.target;  // use name instead of full_name
 
         if (type === 'checkbox') {
@@ -48,8 +48,8 @@ function ContactUsForm() {
         }
 
         try {
-            const response = await contactUsSubmission(formData);
-            if (response.message) {
+            const response = await axios.post('/api/contact-us/submission', formData);
+            if (response.data.message) {
                 setloading(false)
                 toastSuccess('Contact has been sent!')
             }

@@ -1,10 +1,9 @@
-import { Alata } from "next/font/google";
+import { Alata, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import "../../public/css/bootstrap.css";
 import "../../public/css/magnific-popup.min.css";
 import "../../public/css/font-awesome.css";
 import "../../public/css/themify-icons.css";
-import "../../public/css/niceselect.css";
 import "../../public/css/animate.css";
 import "../../public/css/reset.css";
 import "../../public/css/jquery.fancybox.min.css";
@@ -13,17 +12,24 @@ import "../../public/css/nice-select.css";
 import "../../public/css/slicknav.min.css";
 import "../../public/css/responsive.css";
 import "../../public/css/style.css";
+import NavigationEvents from "./components/NavigationEvents";
+import { Suspense } from "react";
 import "./globals.css";
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer } from 'react-toastify';
 import Header from "./components/header";
 import Footer from "./components/footer";
-import { Suspense } from "react";
 import Loader from "./loading";
 import { StoreProvider } from "@/redux/storeProvider";
 import JQueryLoader from "./components/JQueryLoader";
 
 const alata = Alata({ weight: '400', subsets: ["latin"] });
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ['400'],
+  style: ['italic', 'normal'],
+  variable: '--font-playfair'
+});
 
 
 export const metadata = {
@@ -117,9 +123,12 @@ export default function RootLayout({ children }) {
         </Script>
 
       </head>
-      <body className={alata.className}>
+      <body className={`${alata.className} ${playfair.variable}`}>
         <StoreProvider>
           <ToastContainer />
+          <Suspense fallback={null}>
+            <NavigationEvents />
+          </Suspense>
           <Header />
           <JQueryLoader />
           {children}

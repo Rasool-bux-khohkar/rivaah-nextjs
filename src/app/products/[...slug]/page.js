@@ -58,6 +58,8 @@ function ProductDetail({ params }) {
     // ... (keep handleAddToCart) ...
     const handleAddToCart = () => {
         setClickedBuyNow(true)
+        if (window.startNavigationProgress) window.startNavigationProgress();
+
         dispatch(addToCart({
             id: productDetail.id,
             name: productDetail.name,
@@ -66,11 +68,8 @@ function ProductDetail({ params }) {
             quantity,
         }));
 
-        // Short delay to show feedback before navigating (optional, but requested "process")
-        setTimeout(() => {
-            toastSuccess('Product successfully added to cart.')
-            router.push('/checkout')
-        }, 500);
+        toastSuccess('Product successfully added to cart.')
+        router.push('/checkout')
     };
 
     if (loading) {

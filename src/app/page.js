@@ -1,10 +1,8 @@
 'use client'
 import Image from "next/image";
-import styles from "./page.module.css";
 import Slider from "./components/slider";
 import SmallBanner from "./components/banner/small-banner";
 import CardView from "./components/product-section/card-view";
-import PriceSection from "./components/product-section/price-section";
 import CarousalSlider from "./components/product-section/carousel-slider";
 import BannerWithText from "./components/banner/banner-with-text";
 import InstructionBanner from "./components/instruction_banner";
@@ -25,8 +23,6 @@ export default function Home() {
   const {
     newlyRestoredProducts = [],
     newCollection = [],
-    menCollection = [],
-    womenCollection = [],
   } = useSelector(state => state.products?.topProducts || {});
 
   const { loading, error } = useSelector(state => state.products);

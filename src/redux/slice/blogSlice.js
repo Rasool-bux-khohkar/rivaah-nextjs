@@ -1,20 +1,19 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getBlogs, getBlogBySlug } from '@/app/api/getBlogs';
+import axios from '../../lib/axios';
 
 export const fetchBlogs = createAsyncThunk(
     'blogs/fetchBlogs',
     async (_, { rejectWithValue }) => {
         try {
-            const response = await getBlogs();
+            const response = await axios.get('/api/blogs');
             // response.data is expected to be the array of blogs
-            if (response && (Array.isArray(response.data) || Array.isArray(response))) {
-                return Array.isArray(response.data) ? response.data : response;
+            if (response.data && (Array.isArray(response.data.data) || Array.isArray(response.data))) {
+                return Array.isArray(response.data.data) ? response.data.data : response.data;
             } else {
-                // If data is wrapped in 'data' key again or structure is different
                 return [];
             }
         } catch (error) {
-            return rejectWithValue(error.message || 'Failed to fetch blogs');
+            return rejectWithValue(error.response?.data?.message || error.message || 'Failed to fetch blogs');
         }
     }
 );
@@ -23,14 +22,16 @@ export const fetchBlogBySlug = createAsyncThunk(
     'blogs/fetchBlogBySlug',
     async (slug, { rejectWithValue }) => {
         try {
-            const response = await getBlogBySlug(slug);
-            if (response && response.data) {
+            const response = await axios.get(`/api/blogs/slug/${slug}`);
+            if (response.data && response.data.data) {
+                return response.data.data;
+            } else if (response.data) {
                 return response.data;
             } else {
                 throw new Error('Blog not found');
             }
         } catch (error) {
-            return rejectWithValue(error.message || 'Failed to fetch blog');
+            return rejectWithValue(error.response?.data?.message || error.message || 'Failed to fetch blog');
         }
     }
 );

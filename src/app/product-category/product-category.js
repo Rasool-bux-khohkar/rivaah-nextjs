@@ -6,16 +6,15 @@ import CardView from "../components/product-section/card-view";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect } from "react";
-import { fetchProducts, setCurrentPage, setPerPage, setProducts, setSortBy } from "@/redux/slice/productSlice";
-import { getCategoriesWithSubCategories } from "@/app/api/categories";
+import { subCategoryProducts, fetchProducts, setCurrentPage, setPerPage, setProducts, setSortBy } from "@/redux/slice/productSlice";
 import Loader from "../components/Loader";
 import { useRouter } from "next/navigation";
 
 
-function ProductsCategory() {
+function ProductsCategory({ params }) {
 
     const dispatch = useDispatch();
-    const { slug } = params;
+    const { slug } = params || {};
 
 
     const [categoryProducts, setCategoryProducts] = useState([]);
@@ -83,8 +82,10 @@ function ProductsCategory() {
     };
 
     const getProducts = async () => {
+        const productSlug = Array.isArray(slug) ? slug[0] : slug;
+        if (!productSlug) return;
 
-        dispatch(categorryProducts(slug))
+        dispatch(subCategoryProducts({ slug: productSlug, params: { page: 1, perPage: perPage } }))
             .unwrap()
             .then((results) => {
                 const newProducts = results.data;

@@ -1,18 +1,20 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getCategoriesWithSubCategories } from '@/app/api/categories';
+import axios from '../../lib/axios';
 
 export const fetchCategories = createAsyncThunk(
     'categories/fetchCategories',
     async (_, { rejectWithValue }) => {
         try {
-            const response = await getCategoriesWithSubCategories();
-            if (response && Array.isArray(response.data)) {
+            const response = await axios.get('/api/getCategoriesWithSubCategories');
+            if (response.data && Array.isArray(response.data.data)) {
+                return response.data.data;
+            } else if (response.data && Array.isArray(response.data)) {
                 return response.data;
             } else {
                 throw new Error('Invalid response format');
             }
         } catch (error) {
-            return rejectWithValue(error.message || 'Failed to fetch categories');
+            return rejectWithValue(error.response?.data?.message || error.message || 'Failed to fetch categories');
         }
     }
 );
