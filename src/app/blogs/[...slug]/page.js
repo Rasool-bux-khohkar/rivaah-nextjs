@@ -2,7 +2,7 @@
 import NewsLetter from "@/app/components/newsletter";
 import Link from "next/link";
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { fetchBlogBySlug } from "@/redux/slice/blogSlice";
@@ -10,23 +10,25 @@ import Loader from "@/app/components/Loader";
 
 function BlogDetail() {
     const params = useParams(); // params.slug is an array for [...slug]
+    const searchParams = useSearchParams();
     const slug = params.slug && params.slug[0];
+    const preview = searchParams.get('preview') === 'true';
 
     const dispatch = useDispatch();
     const { currentBlog, status } = useSelector((state) => state.blogs);
 
     useEffect(() => {
         if (slug) {
-            dispatch(fetchBlogBySlug(slug));
+            dispatch(fetchBlogBySlug({ slug, preview }));
         }
-    }, [dispatch, slug]);
+    }, [dispatch, slug, preview]);
 
     if (status === 'loading') return <Loader />;
     if (!currentBlog) return <div className="container section"><p>Blog not found.</p></div>;
 
     const imageUrl = currentBlog.image
         ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/images/blogs/${currentBlog.image}`
-        : "https://via.placeholder.com/1200x600?text=Riwaa+Store+Journal";
+        : "https://via.placeholder.com/1200x600?text=Rivaah+Store+Journal";
 
     return (
         <>
@@ -56,7 +58,7 @@ function BlogDetail() {
                                             <Image
                                                 src={imageUrl}
                                                 fill
-                                                style={{ objectFit: 'cover' }}
+                                                style={{ objectFit: 'contain' }}
                                                 alt={currentBlog.title}
                                                 priority
                                             />

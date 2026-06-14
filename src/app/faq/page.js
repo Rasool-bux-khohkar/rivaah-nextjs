@@ -1,18 +1,18 @@
 import FaqQuestion from "../components/faq-question-section";
 
 export const metadata = {
-    title: 'Riwaa Store FAQs – Shopping Guide, Shipping & Returns Pakistan',
-    description: 'Find quick answers about Riwaa Store shopping, payment methods, shipping, and return policy. Hassle-free shopping experience with trusted online service in Pakistan.',
+    title: 'Rivaah FAQs – Shopping Guide, Shipping & Returns Pakistan',
+    description: 'Find quick answers about Rivaah shopping, payment methods, shipping, and return policy. Hassle-free shopping experience with trusted online service in Pakistan.',
 }
 
 function Faq() {
 
     const faqs = [
         {
-            question: "What products does Riwaa Store offer?",
-            answer:(
-                <> 
-                    Riwaa Store offers a premium and affordable range of <b>branded watches, leather wallets, and stylish sunglasses</b> for men and women. All products are carefully selected for quality and style.
+            question: "What products does Rivaah offer?",
+            answer: (
+                <>
+                    Rivaah offers a premium and affordable range of <b>branded watches, leather wallets, and stylish sunglasses</b> for men and women. All products are carefully selected for quality and style.
                 </>
             )
         },
@@ -36,13 +36,13 @@ function Faq() {
             question: "Are your products original and high quality?",
             answer: (
                 <>
-                    Yes, Riwaa Store guarantees <b>100% authentic and high-quality products.</b> Each item is checked before shipping to ensure you receive exactly what you ordered.
+                    Yes, Rivaah guarantees <b>100% authentic and high-quality products.</b> Each item is checked before shipping to ensure you receive exactly what you ordered.
                 </>
             )
         },
         {
             question: "What is your return or exchange policy?",
-            answer:(
+            answer: (
                 <>
                     If your product is <b>damaged, defective, or not as described,</b> you can request an exchange or return within <b>7 days of delivery</b>. Our support team will guide you through the process.
                 </>
@@ -51,23 +51,20 @@ function Faq() {
     ];
 
     return (
-        <section id="contact-us" className="contact-us section">
+        <section className="faq-section section" style={{ background: '#fcfcfc', padding: '80px 0' }}>
             <div className="container">
-                <div className="contact-head">
-                    <div className="row">
-                        <div className="col-lg-12 col-12">
-                            <div className="form-main">
-                                <div className="title d-flex justify-content-center text-center">
-                                    <h3 className="col-8">
-                                        FREQUENTLY ASKED QUESTIONS
-                                    </h3>
-                                </div>
-                                <div className="faqs-container">
-                                    {faqs.map((faq, index) => (
-                                        <FaqQuestion key={index} question={faq.question} answer={faq.answer} />
-                                    ))}
-                                </div>
-                            </div>
+                <div className="row justify-content-center">
+                    <div className="col-lg-8 col-12">
+                        <div className="section-title text-center" style={{ marginBottom: '50px' }}>
+                            <h2 style={{ fontSize: '2.5rem', marginBottom: '15px' }}>FREQUENTLY ASKED QUESTIONS</h2>
+                            <p style={{ fontSize: '1.1rem', color: '#666' }}>
+                                Find answers to common questions about our products, delivery, and services.
+                            </p>
+                        </div>
+                        <div className="faqs-container">
+                            {faqs.map((faq, index) => (
+                                <FaqQuestion key={index} question={faq.question} answer={faq.answer} />
+                            ))}
                         </div>
                     </div>
                 </div>

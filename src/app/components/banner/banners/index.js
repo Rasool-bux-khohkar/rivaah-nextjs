@@ -18,37 +18,37 @@ function Banners({ banners }) {
 
     const [imgError, setImgError] = useState(false);
 
+    if (!bannerDetail || !bannerDetail.banner_image) {
+        return null;
+    }
+
     return (
         <section className="small-banner section mb-3">
             <div className="container-fluid">
-                {bannerDetail && bannerDetail.banner_image ? (
-                    <div className="row bannerImageAndTextArea">
-                        <div className="col-lg-6 col-md-6 col-12">
-                            <div className="single-banner">
-                                <Image
-                                    src={!imgError ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/images/banners/${bannerDetail?.banner_image}` : "https://via.placeholder.com/600x400?text=Mega+Sale"}
-                                    alt={bannerDetail?.name}
-                                    width={500}
-                                    height={400}
-                                    onError={() => setImgError(true)}
-                                />
-                            </div>
+                <div className="row bannerImageAndTextArea">
+                    <div className="col-lg-6 col-md-6 col-12">
+                        <div className="single-banner">
+                            <Image
+                                src={!imgError ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/images/banners/${bannerDetail?.banner_image}` : "https://via.placeholder.com/600x400?text=Mega+Sale"}
+                                alt={bannerDetail?.name}
+                                width={500}
+                                height={400}
+                                onError={() => setImgError(true)}
+                            />
                         </div>
-                        <div className="col-lg-6 col-md-6 col-12 align-content-center">
-                            <div className="single-banner d-flex justify-content-center">
-                                <div className="bannerContent col-lg-8 col-md-8 col-12">
-                                    <h3>{bannerDetail?.name ? bannerDetail?.name : "Category"}</h3>
-                                    <p className="bannerImageWithText">
-                                        {bannerDetail?.description ? bannerDetail?.description : "No Description avaible"}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
-                ) : (
-                    <Loader />
-                )}
+                    <div className="col-lg-6 col-md-6 col-12 align-content-center">
+                        <div className="single-banner d-flex justify-content-center">
+                            <div className="bannerContent col-lg-8 col-md-8 col-12">
+                                <h3>{bannerDetail?.name ? bannerDetail?.name : "Category"}</h3>
+                                <p className="bannerImageWithText">
+                                    {bannerDetail?.description ? bannerDetail?.description : "No Description avaible"}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </section>
     );

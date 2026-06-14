@@ -15,7 +15,7 @@ function Footer() {
                     <a className={styles.whatsappFloat} target="_blank" href="https://api.whatsapp.com/send?phone=923192074685">
                         <Image
                             src={whatsappIcon}
-                            alt="Riwaastore Whatsapp"
+                            alt="rivaah Whatsapp"
                             width={50}
                             height={50}
                         />
@@ -53,12 +53,12 @@ function Footer() {
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="https://www.tiktok.com/@riwaastore" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                                    <Link href="https://www.tiktok.com/@rivaah" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
                                         <SiTiktok className={styles.socialIcon} />
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="https://www.instagram.com/riwaastore" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                    <Link href="https://www.instagram.com/rivaah" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                                         <FaInstagram className={styles.socialIcon} />
                                     </Link>
                                 </li>
@@ -72,7 +72,7 @@ function Footer() {
             <div className={styles.copyright}>
                 <div className="container">
                     <p className="m-0">
-                        Copyright © {new Date().getFullYear()} <Link href="http://www.riwaastore.com" target="_blank" className={styles.copyrightLink}>Riwaastore</Link> — All Rights Reserved.
+                        Copyright © {new Date().getFullYear()} <Link href="http://www.rivaah.com" target="_blank" className={styles.copyrightLink}>rivaah</Link> — All Rights Reserved.
                     </p>
                 </div>
             </div>

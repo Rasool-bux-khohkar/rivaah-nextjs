@@ -4,9 +4,10 @@ import storage from 'redux-persist/lib/storage';
 import authReducer from './slice/authSlice';
 import productReducer from './slice/productSlice';
 import cartReducer from './slice/cartSlice';
-import categoriesReducer from './slice/categoriesSlice';
+import categoriesReducer from './slice/CategoriesSlice';
 import bannersReducer from './slice/bannerSlice';
 import blogReducer from './slice/blogSlice';
+import wishlistReducer from './slice/wishlistSlice';
 
 const persistConfig = {
   key: 'root',
@@ -14,8 +15,7 @@ const persistConfig = {
 };
 
 const persistedAuthReducer = persistReducer(persistConfig, authReducer);
-// Uncomment and create a persisted reducer if you want to persist other slices
-// const persistedCustomerReducer = persistReducer(persistConfig, customerReducer);
+const persistedWishlistReducer = persistReducer({ ...persistConfig, key: 'wishlist' }, wishlistReducer);
 
 export const store = configureStore({
   reducer: {
@@ -25,7 +25,7 @@ export const store = configureStore({
     categories: categoriesReducer,
     banners: bannersReducer,
     blogs: blogReducer,
-    // customer: persistedCustomerReducer, // If you want to persist customer
+    wishlist: persistedWishlistReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

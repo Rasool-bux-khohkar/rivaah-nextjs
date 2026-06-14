@@ -17,7 +17,9 @@ function BlogCard({ blog }) {
             overflow: 'hidden',
             boxShadow: '0 4px 15px rgba(0,0,0,0.05)',
             display: 'flex',
-            flexDirection: 'column'
+            flexDirection: 'column',
+            width: '100%',
+            minHeight: '400px'
         }}>
             <div className="card-image-wrapper" style={{ position: 'relative', height: '220px', width: '100%', overflow: 'hidden' }}>
                 <Link href={`/blogs/${blog.slug}`}>
@@ -27,7 +29,7 @@ function BlogCard({ blog }) {
                         fill
                         style={{ objectFit: "cover", transition: 'transform 0.5s ease' }}
                         className="blog-card-img"
-                        onError={(e) => { e.target.src = "https://via.placeholder.com/600x400?text=Riwaa+Store"; }}
+                        onError={(e) => { e.target.src = "https://via.placeholder.com/600x400?text=Rivaah+Store"; }}
                     />
                 </Link>
                 <div className="blog-category-badge" style={{ position: 'absolute', top: '10px', right: '10px', background: 'var(--color-primary)', padding: '4px 8px', borderRadius: '4px', fontSize: '9px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: '#fff', zIndex: 2 }}>
@@ -44,7 +46,7 @@ function BlogCard({ blog }) {
 
                 <p className="card-text text-muted mb-4" style={{ fontSize: '0.85rem', lineHeight: '1.6', flex: 1 }}>
                     {(() => {
-                        const rawDesc = blog.short_description || (blog.description ? blog.description.replace(/<[^>]*>?/gm, '') : 'Explore the latest fashion trends and styling tips at Riwaa Store.');
+                        const rawDesc = blog.short_description || (blog.description ? blog.description.replace(/<[^>]*>?/gm, '') : 'Explore the latest fashion trends and styling tips at Rivaah.');
                         return rawDesc.length > 100 ? rawDesc.substring(0, 100) + '...' : rawDesc;
                     })()}
                 </p>

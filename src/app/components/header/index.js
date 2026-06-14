@@ -25,7 +25,7 @@ function Header() {
     const [userName, setUserName] = useState();
     const authUser = useSelector((state) => state.auth.user);
     const cartItems = useSelector(state => state.cart.items);
-
+    const wishlistItems = useSelector(state => state.wishlist.items);
 
     const [searchTerm, setSearchTerm] = useState('');
     const [searchResults, setSearchResults] = useState([]);
@@ -171,7 +171,7 @@ function Header() {
                     {/* Logo (Left on Desktop, Center on Mobile essentially via flex spacing) */}
                     <div className={styles.logoArea}>
                         <Link href="/">
-                            <Image src={logo} alt="Riwaa Store" width={140} height={50} style={{ objectFit: 'contain' }} />
+                            <Image src={logo} alt="Rivaah" width={140} height={50} style={{ objectFit: 'contain' }} />
                         </Link>
                     </div>
 
@@ -219,6 +219,13 @@ function Header() {
                                 <i className="ti-user"></i>
                             </Link>
                         )} */}
+
+                        <div className="position-relative">
+                            <Link href="/wishlist" className={styles.iconLink}>
+                                <i className="ti-heart"></i>
+                                {wishlistItems.length > 0 && <span className={styles.cartCount} style={{ backgroundColor: '#D4AF37' }}>{wishlistItems.length}</span>}
+                            </Link>
+                        </div>
 
                         <div className="position-relative">
                             <Link href="/cart" className={styles.iconLink}>
@@ -283,6 +290,11 @@ function Header() {
                                     )}
                                 </li>
                             ))}
+                            <li className={styles.mobileNavItem}>
+                                <Link href="/wishlist" className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>
+                                    Wishlist ({wishlistItems.length})
+                                </Link>
+                            </li>
                             <li className={styles.mobileNavItem}>
                                 <Link href="/contact-us" className={styles.mobileNavLink} onClick={() => setMenuOpen(false)}>
                                     Contact Us

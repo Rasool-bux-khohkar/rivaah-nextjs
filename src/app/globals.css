@@ -8,14 +8,14 @@
     --color-text-light: #666666;
     --color-bg-dark: #1a1a1a;
     --color-bg-light: #ffffff;
-    --font-heading: 'Alata', sans-serif;
-    --font-body: 'Alata', sans-serif;
+    --font-heading: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
     --radius: 8px;
 }
 
-/* Override strictly to match style.css specificity and ensure Alata is used everywhere */
+/* Override strictly to match style.css specificity and ensure system fonts are used everywhere */
 html,
 body,
 h1,
@@ -35,7 +35,7 @@ textarea,
 .dropdown,
 .carousel,
 .modal {
-    font-family: 'Alata', sans-serif !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
     color: var(--color-text);
 }
 
@@ -102,6 +102,12 @@ body {
 
 .loaderForSections {
     position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    background: #fff !important;
+    z-index: 1000;
 }
 
 #state-province {

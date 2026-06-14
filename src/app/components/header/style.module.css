@@ -311,6 +311,11 @@
 }
 
 @media (max-width: 991px) {
+
+    .iconArea {
+        min-width: 77px !important;
+    }
+
     .mobileMenuToggle {
         display: block;
     }

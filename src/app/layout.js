@@ -1,4 +1,3 @@
-import { Alata, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import "../../public/css/bootstrap.css";
 import "../../public/css/magnific-popup.min.css";
@@ -23,44 +22,39 @@ import Loader from "./loading";
 import { StoreProvider } from "@/redux/storeProvider";
 import JQueryLoader from "./components/JQueryLoader";
 
-const alata = Alata({ weight: '400', subsets: ["latin"] });
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ['400'],
-  style: ['italic', 'normal'],
-  variable: '--font-playfair'
-});
+// Google Fonts removed in favor of system-ui
+
 
 
 export const metadata = {
-  title: "Riwaa Store – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
+  title: "Rivaah – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
   description:
-    "Upgrade your style with branded watches, leather wallets, and trendy shades at Riwaa Store. Luxury & budget options, exclusive discounts, cash on delivery, and nationwide shipping in Pakistan.",
+    "Upgrade your style with branded watches, leather wallets, and trendy shades at Rivaah. Luxury & budget options, exclusive discounts, cash on delivery, and nationwide shipping in Pakistan.",
   alternates: {
-    canonical: "https://www.riwaastore.com",
+    canonical: "https://www.rivaah.com",
   },
   openGraph: {
-    title: "Riwaa Store – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
+    title: "Rivaah – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
     description:
-      "Upgrade your style with branded watches, leather wallets, and trendy shades at Riwaa Store. Luxury & budget options, exclusive discounts, cash on delivery, and nationwide shipping in Pakistan.",
-    url: "https://www.riwaastore.com",
-    siteName: "Riwaastore",
+      "Upgrade your style with branded watches, leather wallets, and trendy shades at Rivaah. Luxury & budget options, exclusive discounts, cash on delivery, and nationwide shipping in Pakistan.",
+    url: "https://www.rivaah.com",
+    siteName: "rivaah",
     type: "website",
     images: [
       {
-        url: "https://riwaastore.com/favicon/favicon-96x96.png",
+        url: "https://rivaah.com/favicon/favicon-96x96.png",
         width: 1200,
         height: 630,
-        alt: "Riwaa Store – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
+        alt: "Rivaah – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Riwaa Store – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
+    title: "Rivaah – Branded Watches, Wallets & Shades | Luxury & Sale Deals Pakistan",
     description:
-      "Upgrade your style with branded watches, leather wallets, and trendy shades at Riwaa Store. Luxury & budget options, exclusive discounts, cash on delivery, and nationwide shipping in Pakistan.",
-    images: ["https://riwaastore.com/favicon/favicon-96x96.png"],
+      "Upgrade your style with branded watches, leather wallets, and trendy shades at Rivaah. Luxury & budget options, exclusive discounts, cash on delivery, and nationwide shipping in Pakistan.",
+    images: ["https://rivaah.com/favicon/favicon-96x96.png"],
   },
 };
 
@@ -69,8 +63,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <meta name="keywords" content="Branded Watches, Wallets, stylish Watches, affordable luxury, Riwaastore, Watches shop, Watches shop in pakistan, artificial Wallets shop in pakistan" />
-        <link rel="canonical" href="https://www.riwaastore.com/..." />
+        <meta name="keywords" content="Branded Watches, Wallets, stylish Watches, affordable luxury, rivaah, Watches shop, Watches shop in pakistan, artificial Wallets shop in pakistan" />
+        <link rel="canonical" href="https://www.rivaah.com/..." />
         <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
         <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
         <link rel="shortcut icon" href="/favicon/favicon.ico" />
@@ -123,7 +117,7 @@ export default function RootLayout({ children }) {
         </Script>
 
       </head>
-      <body className={`${alata.className} ${playfair.variable}`}>
+      <body>
         <StoreProvider>
           <ToastContainer />
           <Suspense fallback={null}>

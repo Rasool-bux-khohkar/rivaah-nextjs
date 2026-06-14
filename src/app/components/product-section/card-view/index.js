@@ -6,17 +6,22 @@ import productHoverImage from '../../../../../public/images/605090c59a5cd5e3152e
 import { useState } from "react";
 import PriceFormat from "../../price-format";
 import { addToCart } from '@/redux/slice/cartSlice';
+import { addToWishlist, removeFromWishlist } from '@/redux/slice/wishlistSlice';
 import { toastSuccess } from "@/utils/functions";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import styles from './style.module.css';
+import { FiEye, FiHeart, FiShoppingBag } from "react-icons/fi";
 
 function CardView({ product }) {
 
     const dispatch = useDispatch();
+    const wishlistItems = useSelector(state => state.wishlist.items);
+    const isInWishlist = wishlistItems.some(item => item.id === product.id);
+
     const [hoverImage] = useState(product.product_images?.[0]?.other_image);
 
     const handleAddToCart = (e) => {
-        e.preventDefault(); // Prevent link navigation if inside link
+        e.preventDefault();
         e.stopPropagation();
 
         dispatch(addToCart({
@@ -27,6 +32,19 @@ function CardView({ product }) {
             quantity: 1,
         }));
         toastSuccess('Product successfully added to cart.')
+    };
+
+    const handleWishlist = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (isInWishlist) {
+            dispatch(removeFromWishlist(product.id));
+            toastSuccess('Product removed from wishlist.');
+        } else {
+            dispatch(addToWishlist(product));
+            toastSuccess('Product added to wishlist.');
+        }
     };
 
     const [imgError, setImgError] = useState(false);
@@ -52,7 +70,6 @@ function CardView({ product }) {
                         className={styles.defaultImg}
                         src={mainImageUrl}
                         fill
-                        style={{ objectFit: 'cover' }}
                         priority
                         alt={product.name}
                         onError={() => setImgError(true)}
@@ -61,16 +78,28 @@ function CardView({ product }) {
                         className={styles.hoverImg}
                         src={hoverImageUrl}
                         fill
-                        style={{ objectFit: 'cover' }}
                         priority
                         alt={product.name}
                         onError={() => setHoverImgError(true)}
                     />
-                    <button className={styles.addToCartBtn} onClick={handleAddToCart}>
-                        Add to Cart
-                    </button>
                 </div>
             </Link>
+
+            <div className={styles.actions}>
+                <button className={styles.actionBtn} title="Quick View">
+                    <FiEye />
+                </button>
+                <button
+                    className={`${styles.actionBtn} ${isInWishlist ? styles.activeWishlist : ''}`}
+                    title={isInWishlist ? "Remove from Wishlist" : "Add to Wishlist"}
+                    onClick={handleWishlist}
+                >
+                    <FiHeart fill={isInWishlist ? "currentColor" : "none"} />
+                </button>
+                <button className={styles.actionBtn} title="Add to Cart" onClick={handleAddToCart}>
+                    <FiShoppingBag />
+                </button>
+            </div>
 
             <div className={styles.content}>
                 <h3 className={styles.title}>

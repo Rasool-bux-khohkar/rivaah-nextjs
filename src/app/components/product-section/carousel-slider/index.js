@@ -14,11 +14,34 @@ import { toastSuccess, toastError } from "@/utils/functions";
 import { useDispatch } from "react-redux";
 import Loader from '@/app/loading';
 
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+
+const CustomRightArrow = ({ onClick, ...rest }) => {
+    return (
+        <button
+            className={Styles.customArrow + " " + Styles.rightArrow}
+            onClick={() => onClick()}
+        >
+            <FiChevronRight />
+        </button>
+    );
+};
+
+const CustomLeftArrow = ({ onClick, ...rest }) => {
+    return (
+        <button
+            className={Styles.customArrow + " " + Styles.leftArrow}
+            onClick={() => onClick()}
+        >
+            <FiChevronLeft />
+        </button>
+    );
+};
+
 function CarousalSlider({ products }) {
 
     const responsive = {
         superLargeDesktop: {
-            // the naming can be any, depends on you.
             breakpoint: { max: 4000, min: 3000 },
             items: 5
         },
@@ -32,21 +55,8 @@ function CarousalSlider({ products }) {
         },
         mobile: {
             breakpoint: { max: 464, min: 0 },
-            items: 1
+            items: 2
         }
-    };
-
-    const dispatch = useDispatch();
-
-    const handleAddToCart = (product) => {
-        dispatch(addToCart({
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            main_image: product.main_image,
-            quantity: 1,
-        }));
-        toastSuccess('Product successfully add to cart.')
     };
 
     if (!products || products.length === 0) {
@@ -54,28 +64,28 @@ function CarousalSlider({ products }) {
     }
 
     return (
-        <>
+        <div className={Styles.sliderWrapper}>
             <Carousel
                 className={Styles.react_multi_carousel_list}
                 responsive={responsive}
-                // infinite={true}           // Enables infinite loop
-                // autoPlay={true}           // Enables auto-play
-                // autoPlaySpeed={3000}      // Auto-play speed in milliseconds
-                swipeable={true}          // Allows swipe to navigate
+                infinite={true}
+                autoPlay={true}
+                autoPlaySpeed={4000}
+                swipeable={true}
                 draggable={true}
+                customRightArrow={<CustomRightArrow />}
+                customLeftArrow={<CustomLeftArrow />}
+                itemClass={Styles.carouselItem}
             >
                 {products.map(product => {
-                    const hoverImage = product.product_images?.[0]?.other_image;
-
                     return (
                         <div style={{ padding: '0 10px' }} key={product.id}>
                             <CardView product={product} />
                         </div>
-
                     );
                 })}
             </Carousel >
-        </>
+        </div>
 
     );
 }

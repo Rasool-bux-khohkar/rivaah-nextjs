@@ -228,7 +228,7 @@ function ProductsCategory({ params }) {
                                 ) : prodts ? (
                                     <>
                                         {prodts.map((product, index) => (
-                                            <div className="col-lg-4 col-md-6 col-12" key={index}>
+                                            <div className="col-lg-4 col-md-6 col-6" key={index}>
                                                 {product && <CardView product={product} />}
                                             </div>
                                         ))}

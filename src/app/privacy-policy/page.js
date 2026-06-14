@@ -10,7 +10,7 @@ function PrivacyPolicy() {
           <div className="col-lg-12 col-12">
             <div className="policy-main">
               <div className="title d-flex justify-content-center text-center">
-                <h3 className="col-8">Privacy Policy – Riwaa Store</h3>
+                <h3 className="col-8">Privacy Policy – Rivaah</h3>
               </div>
 
               <p style={{ textAlign: "center", marginTop: 8 }}>
@@ -18,7 +18,7 @@ function PrivacyPolicy() {
               </p>
 
               <p>
-                At Riwaa Store, your privacy is important to us. This Privacy Policy
+                At Rivaah, your privacy is important to us. This Privacy Policy
                 explains how we collect, use, and protect your personal information
                 when you shop with us.
               </p>
@@ -106,7 +106,7 @@ function PrivacyPolicy() {
                     If you have questions about this Privacy Policy or how your data is handled, contact us:
                     <br />
                     <strong>Email:</strong>{" "}
-                    <a href="mailto:admin@riwaastore.com">admin@riwaastore.com</a>
+                    <a href="mailto:admin@rivaah.com">admin@rivaah.com</a>
                     <br />
                     <strong>Phone:</strong>{" "}
                     <a href="tel:+923192074685">+92-319-2074685</a>

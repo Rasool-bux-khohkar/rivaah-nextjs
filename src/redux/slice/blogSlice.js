@@ -20,9 +20,9 @@ export const fetchBlogs = createAsyncThunk(
 
 export const fetchBlogBySlug = createAsyncThunk(
     'blogs/fetchBlogBySlug',
-    async (slug, { rejectWithValue }) => {
+    async ({ slug, preview = false }, { rejectWithValue }) => {
         try {
-            const response = await axios.get(`/api/blogs/slug/${slug}`);
+            const response = await axios.get(`/api/blogs/slug/${slug}${preview ? '?preview=true' : ''}`);
             if (response.data && response.data.data) {
                 return response.data.data;
             } else if (response.data) {

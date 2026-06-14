@@ -10,7 +10,7 @@ function RefundPolicy() {
           <div className="col-lg-12 col-12">
             <div className="policy-main">
               <div className="title d-flex justify-content-center text-center">
-                <h3 className="col-8">Refund &amp; Return Policy – Riwaa Store</h3>
+                <h3 className="col-8">Refund &amp; Return Policy – Rivaah</h3>
               </div>
 
               <p style={{ textAlign: "center", marginTop: 8 }}>
@@ -18,7 +18,7 @@ function RefundPolicy() {
               </p>
 
               <p>
-                At Riwaa Store, we aim to provide high-quality products and excellent
+                At Rivaah, we aim to provide high-quality products and excellent
                 customer service. If you are not fully satisfied with your purchase, we
                 are here to help.
               </p>
@@ -75,9 +75,9 @@ function RefundPolicy() {
                   <strong>Refund Method</strong>
                   <ul>
                     <li style={{ margin: "6px 0 0 0" }}>
-                        Since we operate via <strong>Cash on Delivery</strong>, refunds will be issued via <strong>bank
+                      Since we operate via <strong>Cash on Delivery</strong>, refunds will be issued via <strong>bank
                         transfer, Easypaisa, or JazzCash</strong> after the returned product is received
-                        and inspected.
+                      and inspected.
                     </li>
                     <li>Refunds will be processed within <strong>5–7 working days</strong> after product inspection.</li>
                   </ul>

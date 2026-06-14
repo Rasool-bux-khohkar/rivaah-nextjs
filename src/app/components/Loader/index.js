@@ -1,14 +1,12 @@
 import Image from "next/image";
 import loaderImage from '../../../../public/images/apple-touch-icon.png'
 
-function Loader() {
+function Loader({ isSection = false }) {
 
     return (
-        <div className="preloader loaderForSections">
+        <div className={`preloader ${isSection ? 'loaderForSections' : ''}`}>
             <div className="preloader-inner">
                 <div className="preloader-icon">
-                    {/* <span></span>
-                    <span></span> */}
                     <Image
                         src={loaderImage}
                         alt="Loading..."
@@ -17,9 +15,24 @@ function Loader() {
                         className="loader-img"
                         priority
                     />
-                    <div className="loader"></div>
+                    <div className="loader-spinner"></div>
                 </div>
             </div>
+            <style jsx>{`
+                .loader-spinner {
+                    border: 4px solid #f3f3f3;
+                    border-top: 4px solid var(--color-primary, #D4AF37);
+                    border-radius: 50%;
+                    width: 30px;
+                    height: 30px;
+                    animation: spin 1s linear infinite;
+                    margin: 20px auto 0;
+                }
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            `}</style>
         </div>
     );
 }

@@ -28,7 +28,7 @@ function Blogs() {
         <div className="blogs-page-wrapper" style={{ minHeight: '100vh', backgroundColor: '#f9f9f9' }}>
             <BannerWithText
                 title="Fashion Journal"
-                description="Explore the latest trends, styling guides, and authentic luxury reviews from the Riwaa editorial team. Your daily dose of style inspiration."
+                description="Explore the latest trends, styling guides, and authentic luxury reviews from the Rivaah editorial team. Your daily dose of style inspiration."
                 image="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200&auto=format&fit=crop"
             />
 
@@ -44,16 +44,16 @@ function Blogs() {
                         <div className="mt-4" style={{ height: '1px', width: '100%', background: 'linear-gradient(to right, var(--color-primary) 0%, rgba(0,0,0,0) 100%)' }}></div>
                     </div>
 
-                    <div className="row g-4">
+                    <div className="row d-flex flex-wrap align-items-stretch" style={{ rowGap: '30px' }}>
                         {status === 'loading' && (
-                            <div className="col-12 py-5 text-center">
-                                <Loader />
+                            <div className="col-12 py-5 text-center" style={{ position: 'relative', minHeight: '400px' }}>
+                                <Loader isSection={true} />
                             </div>
                         )}
 
                         {status === 'succeeded' && displayBlogs && displayBlogs.length > 0 &&
                             displayBlogs.map((blog) => (
-                                <div className="col-xxl-3 col-xl-3 col-lg-3 col-md-4 col-sm-6 col-12" key={blog.id}>
+                                <div className="col-xxl-3 col-xl-3 col-lg-3 col-md-4 col-sm-6 col-12 mb-4 d-flex align-items-stretch" key={blog.id}>
                                     <BlogCard blog={blog} />
                                 </div>
                             ))

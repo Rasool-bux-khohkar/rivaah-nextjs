@@ -16,17 +16,17 @@ function BannerWithText({ id, title: propTitle, description: propDescription, im
 
     const customCategories = {
         shades: {
-            title: "Designer Shades in Pakistan – Riwaa Store",
+            title: "Designer Shades in Pakistan – Rivaah",
             description: "Discover authentic branded sunglasses from Cartier, Gucci, and Maybach. Original, stylish, and premium.",
             image: shadesBannerImage,
         },
         watches: {
-            title: "Luxury Watches in Pakistan – Riwaa Store",
+            title: "Luxury Watches in Pakistan – Rivaah",
             description: "Explore a premium collection of authentic luxury watches online in Pakistan. Timeless designs with guaranteed originality and style.",
             image: watchesBannerImage,
         },
         wallets: {
-            title: "Branded Wallets in Pakistan – Riwaa Store",
+            title: "Branded Wallets in Pakistan – Rivaah",
             description: "Shop luxury leather wallets from top brands like Louis Vuitton and Gucci. Authentic, stylish, and durable.",
             image: walletsBannerImage,
         },
@@ -46,8 +46,8 @@ function BannerWithText({ id, title: propTitle, description: propDescription, im
         }
     }
 
-    const displayTitle = propTitle || (customCategory ? customCategory.title : (subCategory ? subCategory.name : "Riwaa Store"));
-    const displayDescription = propDescription || (customCategory ? customCategory.description : (subCategory ? subCategory.description : "Explore premium products at Riwaa Store."));
+    const displayTitle = propTitle || (customCategory ? customCategory.title : (subCategory ? subCategory.name : "Rivaah"));
+    const displayDescription = propDescription || (customCategory ? customCategory.description : (subCategory ? subCategory.description : "Explore premium products at Rivaah."));
 
     let displayImage = bannerImage;
     if (propImage) {

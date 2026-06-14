@@ -15,7 +15,7 @@ import styles from './style.module.css';
 // export async function generateMetadata({ params, searchParams }, parent) {
 //     // read route params
 //     const { slug } = params;
-//     const product = await fetch(`https://riwaastore.com/products/${slug[0]}`).then((res) => res.json())
+//     const product = await fetch(`https://rivaah.com/products/${slug[0]}`).then((res) => res.json())
 
 //     // const previousImages = (await parent).openGraph?.images || []
 
@@ -252,7 +252,7 @@ function ProductsCategory({ params }) {
                                 ) : prodts && prodts.length > 0 ? (
                                     <>
                                         {prodts.map((product, index) => (
-                                            <div className="col-lg-4 col-md-6 col-12" key={index}>
+                                            <div className="col-lg-4 col-md-6 col-6" key={index}>
                                                 {product && <CardView product={product} />}
                                             </div>
                                         ))}

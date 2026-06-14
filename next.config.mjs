@@ -6,10 +6,10 @@ const nextConfig = {
     // }
     images: {
         unoptimized: true,
-        domains: [process.env.HOST_NAME || 'https://api.riwaastore.com', 'via.placeholder.com'],
+        domains: [process.env.HOST_NAME || 'https://api.rivaah.com', 'via.placeholder.com'],
         remotePatterns: [
             {
-                hostname: process.env.HOST_NAME || 'api.riwaastore.com',
+                hostname: process.env.HOST_NAME || 'api.rivaah.com',
                 port: process.env.PORT || '8000',
                 pathname: process.env.SERVER_IMAGES_PATH || '/images/**',
             },

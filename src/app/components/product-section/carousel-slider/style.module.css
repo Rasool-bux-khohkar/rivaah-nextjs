@@ -1,12 +1,51 @@
-/* .carousal_length{
-    height: 90vh;
-} */
-
-.carousel_indicators{
-    display: none;
+.sliderWrapper {
+    position: relative;
+    padding: 0 40px;
 }
 
 .react_multi_carousel_list {
-    /* height: 370px; */
-    /* height: 510px; */
+    position: static;
+}
+
+.customArrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #eee;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-size: 20px;
+    color: #333;
+}
+
+.customArrow:hover {
+    background: #D4AF37;
+    color: #fff;
+    border-color: #D4AF37;
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
+}
+
+.leftArrow {
+    left: 0;
+}
+
+.rightArrow {
+    right: 0;
+}
+
+.carouselItem {
+    padding-bottom: 20px;
+}
+
+.carousel_indicators {
+    display: none;
 }

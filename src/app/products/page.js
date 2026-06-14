@@ -2,9 +2,9 @@ import Products from "./products";
 // import { useSearchParams } from 'next/navigation';
 
 // export const metadata = {
-    
-//     title: 'Riwaastore | Proudcts',
-//     description: 'riwaastore sell best artifical jewelry for women and men vist a riwaastore site.',
+
+//     title: 'rivaah | Proudcts',
+//     description: 'rivaah sell best artifical jewelry for women and men vist a rivaah site.',
 // }
 
 export async function generateMetadata({ params, searchParams }) {
@@ -14,12 +14,12 @@ export async function generateMetadata({ params, searchParams }) {
 
     // Fetch product details based on category
     // const product = await fetch(
-    //     `https://riwaastore.com/products?category=${category}`
+    //     `https://rivaah.com/products?category=${category}`
     // ).then((res) => res.json());
 
     return {
-        title:`${category} | Riwaa Store`,
-        description: 'Discover top-selling luxury and budget Branded Watches, Leather Wallets and Stylish Sunglasses in Pakistan Branded quality, unisex styles, and sale offers. Order online from Riwaa Store with fast COD delivery.',
+        title: `${category} | Rivaah`,
+        description: 'Discover top-selling luxury and budget Branded Watches, Leather Wallets and Stylish Sunglasses in Pakistan Branded quality, unisex styles, and sale offers. Order online from Rivaah with fast COD delivery.',
     };
 }
 
